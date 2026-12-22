@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connectly - Connect with Everyone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">C</span>
+                <span>Connectly</span>
+            </div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-section="feed">
+                    <span>⌂</span> Home
+                </button>
+                <button class="nav-item" data-section="search">
+                    <span>⌕</span> Explore People
+                </button>
+                <button class="nav-item" data-section="profile">
+                    <span>♙</span> My Profile
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="logged-user">
+                    <div class="avatar" id="sidebarAvatar">G</div>
+                    <div>
+                        <strong id="sidebarUsername">Guest</strong>
+                        <small>Welcome to Connectly</small>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn" hidden>
+                    Log out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Home Feed</h1>
+                    <p>Share your moments. Stay connected.</p>
+                </div>
+                <div class="topbar-actions">
+                    <button id="openLoginBtn" class="outline-btn">Login</button>
+                    <button id="openRegisterBtn" class="primary-btn">Join Connectly</button>
+                </div>
+            </header>
+
+            <!-- AUTH SECTION -->
+            <section id="authSection" class="auth-section">
+                <div class="auth-card">
+                    <div class="auth-heading">
+                        <span class="auth-logo">C</span>
+                        <h2>Welcome to Connectly</h2>
+                        <p>Connect, share and discover new people.</p>
+                    </div>
+
+                    <div class="auth-tabs">
+                        <button id="loginTab" class="auth-tab active">Login</button>
+                        <button id="registerTab" class="auth-tab">Register</button>
+                    </div>
+
+                    <form id="loginForm">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                        <button type="submit" class="primary-btn full-btn">Login</button>
+                    </form>
+
+                    <form id="registerForm" hidden>
+                        <label>Username</label>
+                        <input type="text" id="registerUsername" placeholder="Choose a username" minlength="3" maxlength="20" required>
+
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" placeholder="Minimum 8 characters" minlength="8" required>
+
+                        <button type="submit" class="primary-btn full-btn">Create Account</button>
+                    </form>
+
+                    <p id="authMessage" class="message"></p>
+                </div>
+            </section>
+
+            <!-- FEED SECTION -->
+            <section id="feedSection" class="content-section" hidden>
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="eyebrow">YOUR COMMUNITY</span>
+                        <h2>What's happening today?</h2>
+                        <p>Share something with your Connectly community.</p>
+                    </div>
+                    <div class="banner-decoration">✦</div>
+                </div>
+
+                <!-- CREATE POST -->
+                <div class="create-post-card">
+                    <div class="create-post-heading">
+                        <div class="avatar" id="composerAvatar">G</div>
+                        <div>
+                            <strong id="composerUsername">Your post starts here</strong>
+                            <small>Share your thoughts or a photo</small>
+                        </div>
+                    </div>
+
+                    <form id="postForm">
+                        <textarea id="postCaption" placeholder="What would you like to share?" maxlength="2000"></textarea>
+
+                        <div class="post-form-bottom">
+                            <label for="postImage" class="upload-label">
+                                ＋ Add photo
+                            </label>
+                            <input type="file" id="postImage" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                            <span id="postImageName" class="file-name"></span>
+                            <button type="submit" class="primary-btn">Publish Post</button>
+                        </div>
+                    </form>
+                    <p id="postMessage" class="message"></p>
+                </div>
+
+                <!-- POSTS -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Latest Posts</h2>
+                        <p>See what everyone is sharing.</p>
+                    </div>
+                    <button id="refreshFeedBtn" class="outline-btn">↻ Refresh</button>
+                </div>
+
+                <div id="feedPosts" class="posts-container">
+                    <div class="empty-state">Loading posts...</div>
+                </div>
+            </section>
+
+            <!-- SEARCH SECTION -->
+            <section id="searchSection" class="content-section" hidden>
+                <div class="section-heading">
+                    <div>
+                        <h2>Discover People</h2>
+                        <p>Find people and grow your community.</p>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="userSearchInput" placeholder="Search by username or email...">
+                </div>
+
+                <div id="searchResults" class="user-list">
+                    <div class="empty-state">Search for people to connect with.</div>
+                </div>
+            </section>
+
+            <!-- PROFILE SECTION -->
+            <section id="profileSection" class="content-section" hidden>
+                <div class="profile-card">
+                    <div class="profile-cover"></div>
+
+                    <div class="profile-details">
+                        <div class="profile-avatar avatar" id="profileAvatar">G</div>
+
+                        <h2 id="profileUsername">Your Profile</h2>
+                        <p id="profileEmail" class="profile-email"></p>
+                        <p id="profileBio" class="profile-bio">Add a little introduction about yourself.</p>
+
+                        <div class="profile-stats">
+                            <div><strong id="profilePostsCount">0</strong><span>Posts</span></div>
+                            <div><strong id="profileFollowersCount">0</strong><span>Followers</span></div>
+                            <div><strong id="profileFollowingCount">0</strong><span>Following</span></div>
+                        </div>
+
+                        <button id="editProfileBtn" class="outline-btn">Edit Profile</button>
+                    </div>
+                </div>
+
+                <!-- EDIT PROFILE -->
+                <div id="editProfileForm" class="edit-profile-card" hidden>
+                    <h3>Edit Your Profile</h3>
+                    <form id="profileForm">
+                        <label>About You</label>
+                        <textarea id="profileBioInput" maxlength="300" placeholder="Write something about yourself..."></textarea>
+
+                        <label>Profile Picture</label>
+                        <input type="file" id="profileImageInput" accept="image/jpeg,image/png,image/webp,image/gif">
+
+                        <button type="submit" class="primary-btn">Save Changes</button>
+                        <button type="button" id="cancelEditBtn" class="outline-btn">Cancel</button>
+                    </form>
+                    <p id="profileMessage" class="message"></p>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Posts</h2>
+                        <p>All the moments you've shared.</p>
+                    </div>
+                </div>
+
+                <div id="profilePosts" class="posts-container"></div>
+            </section>
+
+            <!-- OTHER USER PROFILE -->
+            <section id="userProfileSection" class="content-section" hidden>
+                <button id="backToSearchBtn" class="outline-btn">← Back</button>
+
+                <div class="profile-card other-profile-card">
+                    <div class="profile-cover"></div>
+                    <div class="profile-details">
+                        <div class="profile-avatar avatar" id="otherProfileAvatar">U</div>
+                        <h2 id="otherProfileUsername">Username</h2>
+                        <p id="otherProfileBio" class="profile-bio"></p>
+
+                        <div class="profile-stats">
+                            <div><strong id="otherPostsCount">0</strong><span>Posts</span></div>
+                            <div><strong id="otherFollowersCount">0</strong><span>Followers</span></div>
+                            <div><strong id="otherFollowingCount">0</strong><span>Following</span></div>
+                        </div>
+
+                        <button id="followUserBtn" class="primary-btn">Follow</button>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Posts</h2>
+                </div>
+                <div id="otherUserPosts" class="posts-container"></div>
+            </section>
+
+            <footer class="footer">
+                <p>Made with creativity by Connectly | Share. Connect. Discover.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
